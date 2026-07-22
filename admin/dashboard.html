@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理者ダッシュボード | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+
+        .dashboard-container {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        .dashboard-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: 0.2s;
+            cursor: pointer;
+            color: #333;
+            display: block;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+            color: var(--school-blue);
+        }
+        .dashboard-icon {
+            font-size: 3rem;
+            color: var(--school-orange);
+            margin-bottom: 15px;
+        }
+        .dashboard-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--school-blue);
+            margin-bottom: 8px;
+        }
+        .dashboard-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .btn-logout {
+            background-color: transparent;
+            border: 1px solid #ccc;
+            color: #666;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            margin-top: 15px;
+        }
+        .btn-logout:hover { background-color: #f0f0f0; }
+
+        /* 弹窗内表格样式 */
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .modal-table th {
+            background-color: var(--school-blue);
+            color: white;
+            font-weight: 600;
+            padding: 10px 14px;
+        }
+        .modal-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #eee;
+        }
+        .btn-sm-action {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn-edit { background-color: #fff3cd; color: #856404; border: none; }
+        .btn-edit:hover { background-color: #ffe69c; }
+        .btn-delete { background-color: #f8d7da; color: #721c24; border: none; }
+        .btn-delete:hover { background-color: #f5c6cb; }
+        .btn-add {
+            background-color: var(--school-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+        .btn-add:hover { background-color: #122952; color: white; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #888; }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 10px; }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .dashboard-container { margin-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">お問い合わせ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <h2 class="text-center mb-4" style="font-weight:700; color:var(--school-blue);">管理者ダッシュボード</h2>
+
+        <!-- 卡片改为按钮触发弹窗 -->
+        <div class="dashboard-card" id="cardNews">
+            <div class="dashboard-icon"><i class="bi bi-newspaper"></i></div>
+            <div class="dashboard-title">ニュース管理</div>
+            <div class="dashboard-desc">ニュースの投稿・編集・削除</div>
+        </div>
+
+        <div class="dashboard-card" id="cardAnnouncement">
+            <div class="dashboard-icon"><i class="bi bi-megaphone-fill"></i></div>
+            <div class="dashboard-title">お知らせ管理</div>
+            <div class="dashboard-desc">お知らせの投稿・編集・削除</div>
+        </div>
+
+        <div class="text-center">
+            <button class="btn-logout" id="btnLogout">
+                <i class="bi bi-box-arrow-left"></i> ログアウト
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== 新闻管理弹窗 ========== -->
+    <div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color:var(--school-blue); color:white;">
+                    <h5 class="modal-title"><i class="bi bi-newspaper"></i> ニュース管理</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span id="newsCount" class="text-muted"></span>
+                        <button class="btn btn-add" id="btnAddNews"><i class="bi bi-plus-lg"></i> 新規作成</button>
+                    </div>
+                    <div id="newsListContainer">
+                        <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新闻表单弹窗（嵌套） -->
+    <div class="modal fade" id="newsFormModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color:var(--school-blue); color:white;">
+                    <h5 class="modal-title" id="newsFormTitle">ニュース作成</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="newsForm" novalidate>
+                        <input type="hidden" id="newsEditId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">タイトル</label>
+                            <input type="text" class="form-control" id="newsTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">日付</label>
+                            <input type="date" class="form-control" id="newsDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">本文</label>
+                            <textarea class="form-control" id="newsBody" rows="6" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">著者</label>
+                            <input type="text" class="form-control" id="newsAuthor" value="生徒会" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-add"><i class="bi bi-check-lg"></i> 保存する</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 公告管理弹窗 ========== -->
+    <div class="modal fade" id="announceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color:var(--school-blue); color:white;">
+                    <h5 class="modal-title"><i class="bi bi-megaphone-fill"></i> お知らせ管理</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span id="announceCount" class="text-muted"></span>
+                        <button class="btn btn-add" id="btnAddAnnounce"><i class="bi bi-plus-lg"></i> 新規作成</button>
+                    </div>
+                    <div id="announceListContainer">
+                        <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 公告表单弹窗（嵌套） -->
+    <div class="modal fade" id="announceFormModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color:var(--school-blue); color:white;">
+                    <h5 class="modal-title" id="announceFormTitle">お知らせ作成</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="announceForm" novalidate>
+                        <input type="hidden" id="announceEditId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">タイトル</label>
+                            <input type="text" class="form-control" id="announceTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">内容</label>
+                            <textarea class="form-control" id="announceContent" rows="4" required></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">公開日</label>
+                                <input type="date" class="form-control" id="announceStart" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">終了日</label>
+                                <input type="date" class="form-control" id="announceEnd" required>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="announcePinned">
+                            <label class="form-check-label fw-bold">重要（トップ固定）</label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-add"><i class="bi bi-check-lg"></i> 保存する</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗（共用） -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color:#dc3545; color:white;">
+                    <h5 class="modal-title">削除確認</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <p class="mb-0">削除しますか？</p>
+                    <p class="text-muted small mt-2">この操作は元に戻せません。</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">キャンセル</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btnConfirmDelete">削除する</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { db } from "../firebase/config.js";
+        import { collection, query, orderBy, getDocs, addDoc, updateDoc, deleteDoc, doc, Timestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+        // 登录检查
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // 弹窗实例
+        const newsModal = new bootstrap.Modal(document.getElementById('newsModal'));
+        const newsFormModal = new bootstrap.Modal(document.getElementById('newsFormModal'));
+        const announceModal = new bootstrap.Modal(document.getElementById('announceModal'));
+        const announceFormModal = new bootstrap.Modal(document.getElementById('announceFormModal'));
+        const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+
+        let deleteTarget = { type: '', id: '' }; // 'news' 或 'announce'
+
+        // ==================== 新闻管理 ====================
+        async function loadNews() {
+            const container = document.getElementById('newsListContainer');
+            container.innerHTML = `<div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>`;
+            const q = query(collection(db, "news"), orderBy("date", "desc"));
+            try {
+                const snapshot = await getDocs(q);
+                document.getElementById('newsCount').textContent = `全 ${snapshot.size} 件`;
+                if (snapshot.empty) {
+                    container.innerHTML = `<div class="empty-state"><i class="bi bi-newspaper"></i><p>ニュースはまだありません。</p></div>`;
+                    return;
+                }
+                let html = `<table class="modal-table"><thead><tr><th>日付</th><th>タイトル</th><th style="width:140px;">操作</th></tr></thead><tbody>`;
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const dateStr = data.date?.toDate ? data.date.toDate().toISOString().slice(0,10) : "";
+                    html += `<tr><td>${dateStr}</td><td>${escapeHtml(data.title || "")}</td>
+                        <td><button class="btn-sm-action btn-edit btn-edit-news" data-id="${doc.id}"><i class="bi bi-pencil"></i> 編集</button>
+                        <button class="btn-sm-action btn-delete btn-delete-news" data-id="${doc.id}"><i class="bi bi-trash"></i> 削除</button></td></tr>`;
+                });
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+                bindNewsButtons();
+            } catch (e) { container.innerHTML = `<div class="empty-state"><p class="text-danger">読み込みに失敗しました。</p></div>`; }
+        }
+
+        function bindNewsButtons() {
+            document.querySelectorAll('.btn-edit-news').forEach(btn => btn.addEventListener('click', () => openNewsForm(btn.dataset.id)));
+            document.querySelectorAll('.btn-delete-news').forEach(btn => btn.addEventListener('click', () => {
+                deleteTarget = { type: 'news', id: btn.dataset.id };
+                deleteModal.show();
+            }));
+        }
+
+        async function openNewsForm(id = null) {
+            document.getElementById('newsForm').reset();
+            if (id) {
+                document.getElementById('newsFormTitle').textContent = 'ニュース編集';
+                document.getElementById('newsEditId').value = id;
+                const snap = await getDoc(doc(db, "news", id));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById('newsTitle').value = d.title || '';
+                    document.getElementById('newsDate').value = d.date?.toDate ? d.date.toDate().toISOString().slice(0,10) : '';
+                    document.getElementById('newsBody').value = d.body || '';
+                    document.getElementById('newsAuthor').value = d.author || '生徒会';
+                }
+            } else {
+                document.getElementById('newsFormTitle').textContent = 'ニュース作成';
+                document.getElementById('newsEditId').value = '';
+                document.getElementById('newsDate').value = new Date().toISOString().slice(0,10);
+                document.getElementById('newsAuthor').value = '生徒会';
+            }
+            newsFormModal.show();
+        }
+
+        document.getElementById('newsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('newsEditId').value;
+            const data = {
+                title: document.getElementById('newsTitle').value.trim(),
+                date: Timestamp.fromDate(new Date(document.getElementById('newsDate').value)),
+                body: document.getElementById('newsBody').value.trim(),
+                author: document.getElementById('newsAuthor').value.trim() || '生徒会'
+            };
+            if (id) await updateDoc(doc(db, "news", id), data);
+            else await addDoc(collection(db, "news"), data);
+            newsFormModal.hide();
+            loadNews();
+        });
+
+        // ==================== 公告管理 ====================
+        async function loadAnnouncements() {
+            const container = document.getElementById('announceListContainer');
+            container.innerHTML = `<div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>`;
+            const q = query(collection(db, "announcements"), orderBy("endTime", "desc"));
+            try {
+                const snapshot = await getDocs(q);
+                document.getElementById('announceCount').textContent = `全 ${snapshot.size} 件`;
+                if (snapshot.empty) {
+                    container.innerHTML = `<div class="empty-state"><i class="bi bi-megaphone"></i><p>お知らせはまだありません。</p></div>`;
+                    return;
+                }
+                let html = `<table class="modal-table"><thead><tr><th>タイトル</th><th>公開日</th><th>終了日</th><th>重要</th><th style="width:140px;">操作</th></tr></thead><tbody>`;
+                snapshot.forEach(doc => {
+                    const d = doc.data();
+                    const start = d.publishedAt?.toDate ? d.publishedAt.toDate().toISOString().slice(0,10) : "";
+                    const end = d.endTime?.toDate ? d.endTime.toDate().toISOString().slice(0,10) : "";
+                    html += `<tr><td>${escapeHtml(d.title || "")}</td><td>${start}</td><td>${end}</td><td>${d.pinned ? '⭐' : ''}</td>
+                        <td><button class="btn-sm-action btn-edit btn-edit-announce" data-id="${doc.id}"><i class="bi bi-pencil"></i> 編集</button>
+                        <button class="btn-sm-action btn-delete btn-delete-announce" data-id="${doc.id}"><i class="bi bi-trash"></i> 削除</button></td></tr>`;
+                });
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+                bindAnnounceButtons();
+            } catch (e) { container.innerHTML = `<div class="empty-state"><p class="text-danger">読み込みに失敗しました。</p></div>`; }
+        }
+
+        function bindAnnounceButtons() {
+            document.querySelectorAll('.btn-edit-announce').forEach(btn => btn.addEventListener('click', () => openAnnounceForm(btn.dataset.id)));
+            document.querySelectorAll('.btn-delete-announce').forEach(btn => btn.addEventListener('click', () => {
+                deleteTarget = { type: 'announce', id: btn.dataset.id };
+                deleteModal.show();
+            }));
+        }
+
+        async function openAnnounceForm(id = null) {
+            document.getElementById('announceForm').reset();
+            if (id) {
+                document.getElementById('announceFormTitle').textContent = 'お知らせ編集';
+                document.getElementById('announceEditId').value = id;
+                const snap = await getDoc(doc(db, "announcements", id));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById('announceTitle').value = d.title || '';
+                    document.getElementById('announceContent').value = d.content || '';
+                    document.getElementById('announceStart').value = d.publishedAt?.toDate ? d.publishedAt.toDate().toISOString().slice(0,10) : '';
+                    document.getElementById('announceEnd').value = d.endTime?.toDate ? d.endTime.toDate().toISOString().slice(0,10) : '';
+                    document.getElementById('announcePinned').checked = d.pinned || false;
+                }
+            } else {
+                document.getElementById('announceFormTitle').textContent = 'お知らせ作成';
+                document.getElementById('announceEditId').value = '';
+                document.getElementById('announceStart').value = new Date().toISOString().slice(0,10);
+            }
+            announceFormModal.show();
+        }
+
+        document.getElementById('announceForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('announceEditId').value;
+            const data = {
+                title: document.getElementById('announceTitle').value.trim(),
+                content: document.getElementById('announceContent').value.trim(),
+                publishedAt: Timestamp.fromDate(new Date(document.getElementById('announceStart').value)),
+                endTime: Timestamp.fromDate(new Date(document.getElementById('announceEnd').value)),
+                pinned: document.getElementById('announcePinned').checked
+            };
+            if (id) await updateDoc(doc(db, "announcements", id), data);
+            else await addDoc(collection(db, "announcements"), data);
+            announceFormModal.hide();
+            loadAnnouncements();
+        });
+
+        // ==================== 删除确认 ====================
+        document.getElementById('btnConfirmDelete').addEventListener('click', async function() {
+            if (!deleteTarget.id) return;
+            const coll = deleteTarget.type === 'news' ? 'news' : 'announcements';
+            await deleteDoc(doc(db, coll, deleteTarget.id));
+            deleteModal.hide();
+            if (deleteTarget.type === 'news') loadNews();
+            else loadAnnouncements();
+            deleteTarget = { type: '', id: '' };
+        });
+
+        // ==================== 事件绑定 ====================
+        document.getElementById('cardNews').addEventListener('click', () => { loadNews(); newsModal.show(); });
+        document.getElementById('cardAnnouncement').addEventListener('click', () => { loadAnnouncements(); announceModal.show(); });
+        document.getElementById('btnAddNews').addEventListener('click', () => openNewsForm());
+        document.getElementById('btnAddAnnounce').addEventListener('click', () => openAnnounceForm());
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'login.html';
+        });
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>

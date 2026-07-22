@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>生徒会について | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        .admin-login-link { color: rgba(255,255,255,0.8) !important; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 4px 14px !important; margin-left: 12px; transition: 0.2s; }
+        .admin-login-link:hover { background-color: rgba(255,255,255,0.15); color: #fff !important; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-title { font-size: 2.2rem; font-weight: 700; letter-spacing: 1px; }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--school-blue);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--school-orange);
+            display: inline-block;
+        }
+        .content-block { margin-bottom: 50px; }
+
+        /* 组织卡片 */
+        .org-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            padding: 25px 20px;
+            height: 100%;
+            text-align: center;
+            transition: 0.2s;
+            border-top: 4px solid var(--school-blue);
+        }
+        .org-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+        .org-icon {
+            font-size: 2.2rem;
+            color: var(--school-orange);
+            margin-bottom: 12px;
+        }
+        .org-role {
+            font-weight: 700;
+            color: var(--school-blue);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .org-desc {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 主要工作列表 */
+        .work-list {
+            list-style: none;
+            padding: 0;
+        }
+        .work-list li {
+            padding: 12px 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .work-list li:last-child { border-bottom: none; }
+        .work-icon {
+            color: var(--school-orange);
+            font-size: 1.2rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* 年度活动卡片 */
+        .activity-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            padding: 25px 20px;
+            height: 100%;
+            border-left: 5px solid var(--school-orange);
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .activity-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+        }
+        .activity-month {
+            display: inline-block;
+            background-color: var(--school-blue);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            width: fit-content;
+        }
+        .activity-desc {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.8rem; }
+            .section-title { font-size: 1.4rem; }
+        }
+        @media (max-width: 576px) {
+            .page-header { padding: 35px 0; }
+            .page-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">お問い合わせ</a></li>
+                </ul>
+                <a class="nav-link admin-login-link" href="admin/login.html">管理者ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页头 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">生徒会について</h1>
+            <p class="mb-0 mt-2 opacity-75">私たちの活動と組織をご紹介します</p>
+        </div>
+    </section>
+
+    <!-- 主内容 -->
+    <div class="container" id="about-content">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2 text-muted">読み込み中…</p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { db } from "./firebase/config.js";
+        import { collection, getDocs, limit, query } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+        async function loadAboutData() {
+            const container = document.getElementById("about-content");
+            container.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 text-muted">読み込み中…</p></div>`;
+
+            let aboutData = null;
+            try {
+                const q = query(collection(db, "about"), limit(1));
+                const snapshot = await getDocs(q);
+                if (!snapshot.empty) {
+                    aboutData = snapshot.docs[0].data();
+                }
+            } catch (e) {
+                console.warn("Firestoreからの読み込みに失敗したため、サンプルデータを表示します。", e);
+            }
+
+            // 默认问候语：使用你提供的正式挨拶文
+            const defaultIntro = `皆さん、こんにちは。
+
+田柄高校生徒会のホームページをご覧いただき、ありがとうございます。
+
+第46期生徒会では、「より身近で、より信頼される生徒会」を活動理念として、生徒一人ひとりの声を大切にしながら、より良い学校づくりを目指しています。
+
+私たち生徒会は、学校行事の運営だけでなく、生徒の皆さんの意見を学校へ届けることや、生徒会活動を分かりやすく発信することも大切な役割だと考えています。
+
+このホームページも、その取り組みの一つです。活動内容や会議の様子、お知らせなどを積極的に公開し、生徒会をより身近に感じてもらえるよう努めています。
+
+これからも、生徒の皆さんとともに考え、ともに行動し、誰もが安心して学校生活を送れる田柄高校を目指して活動してまいります。
+
+今後とも、生徒会活動へのご理解とご協力をよろしくお願いいたします。`;
+
+            const intro = aboutData?.intro || defaultIntro;
+            const orgData = aboutData?.organization || [
+                { role: "会長", desc: "生徒会の代表として全体を統括する。", icon: "bi-person-workspace" },
+                { role: "副会長", desc: "各団体との連絡調整を担当します。", icon: "bi-people-fill" },
+                { role: "書記", desc: "生徒総会や役員会の議事録を作成し、公式文書を作成します。", icon: "bi-journal-text" },
+                { role: "会計", desc: "生徒会費の管理や予算編成、決算報告を行います。", icon: "bi-calculator-fill" },
+            ];
+            const mainWork = aboutData?.mainWork || [
+                "学校行事（体育祭・文化祭）の企画運営補佐する",
+                "部活動説明会等の実施",
+                "校内美化活動の推進",
+                "生徒からの要望・意見の集約と学校への提案"
+            ];
+            const annualActivities = aboutData?.annualActivities || [
+                { title: "4月", desc: "入学式" },
+                { title: "6月", desc: "生徒総会、体育祭" },
+                { title: "9月", desc: "文化祭（飛翔祭）" },
+                { title: "11月", desc: "生徒会役員選挙" },
+                { title: "3月", desc: "卒業式" }
+            ];
+
+            let html = "";
+
+            // 问候
+            html += `
+                <div class="content-block">
+                    <h2 class="section-title">ごあいさつ</h2>
+                    <p style="font-size:1.1rem; line-height:2; white-space: pre-wrap;">${escapeHtml(intro)}</p>
+                </div>
+            `;
+
+            // 组织构成
+            html += `<div class="content-block"><h2 class="section-title">組織構成</h2><div class="row row-cols-2 row-cols-md-4 g-3">`;
+            orgData.forEach(item => {
+                html += `
+                    <div class="col">
+                        <div class="org-card">
+                            <div class="org-icon"><i class="bi ${escapeHtml(item.icon || 'bi-person-badge')}"></i></div>
+                            <div class="org-role">${escapeHtml(item.role)}</div>
+                            <div class="org-desc">${escapeHtml(item.desc)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div></div>`;
+
+            // 主要工作
+            html += `<div class="content-block"><h2 class="section-title">主な仕事</h2><ul class="work-list">`;
+            const workList = Array.isArray(mainWork) ? mainWork : mainWork.split("\n").filter(w => w.trim());
+            workList.forEach(work => {
+                html += `<li><span class="work-icon"><i class="bi bi-check-circle-fill"></i></span>${escapeHtml(work.trim())}</li>`;
+            });
+            html += `</ul></div>`;
+
+            // 年度活动
+            html += `<div class="content-block"><h2 class="section-title">年間活動</h2><div class="row row-cols-2 row-cols-md-5 g-3">`;
+            annualActivities.forEach(act => {
+                html += `
+                    <div class="col">
+                        <div class="activity-card">
+                            <span class="activity-month">${escapeHtml(act.title)}</span>
+                            <span class="activity-desc">${escapeHtml(act.desc)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div></div>`;
+
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+
+        loadAboutData();
+    </script>
+</body>
+</html>

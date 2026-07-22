@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>順列・組合せ計算ツール | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        .admin-login-link { color: rgba(255,255,255,0.8) !important; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 4px 14px !important; margin-left: 12px; transition: 0.2s; }
+        .admin-login-link:hover { background-color: rgba(255,255,255,0.15); color: #fff !important; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-title { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+
+        .tool-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--school-blue);
+        }
+        .btn-calculate {
+            background-color: var(--school-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 30px;
+            transition: 0.2s;
+            font-size: 1.05rem;
+        }
+        .btn-calculate:hover {
+            background-color: #122952;
+            color: white;
+        }
+
+        .result-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--school-blue);
+        }
+        .result-section-title {
+            font-weight: 700;
+            color: var(--school-blue);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .result-section-title i { color: var(--school-orange); font-size: 1.2rem; }
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #222;
+            line-height: 1.4;
+        }
+        .calculation-steps {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+            border-top: 1px dashed #ddd;
+            padding-top: 10px;
+        }
+        .error-message {
+            color: #dc3545;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.6rem; }
+            .result-value { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">お問い合わせ</a></li>
+                </ul>
+                <a class="nav-link admin-login-link" href="../admin/login.html">管理者ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title"><i class="bi bi-sort-numeric-down"></i> 順列・組合せ計算ツール</h1>
+            <p class="mb-0 mt-2 opacity-75">数学Aで学習する順列・組合せを簡単に計算できます。</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="tool-card">
+                    <h5 class="mb-4" style="color:var(--school-blue); font-weight:700;">値を入力してください</h5>
+                    <form id="calcForm" novalidate>
+                        <div class="mb-3">
+                            <label for="inputN" class="form-label">n</label>
+                            <input type="number" step="1" class="form-control" id="inputN" placeholder="例: 5" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputR" class="form-label">r</label>
+                            <input type="number" step="1" class="form-control" id="inputR" placeholder="例: 3" min="0" required>
+                        </div>
+                        <div id="errorMessage" class="error-message mb-3" style="display: none;"></div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-calculate btn-lg">
+                                <i class="bi bi-play-fill"></i> 計算する
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 結果区域 -->
+                <div id="resultArea" style="display: none;">
+                    <!-- 順列 -->
+                    <div class="result-section">
+                        <div class="result-section-title">
+                            <i class="bi bi-arrow-right-square-fill"></i> 順列（Permutation）
+                        </div>
+                        <div class="result-value" id="permutationValue"></div>
+                        <div class="calculation-steps" id="permutationSteps"></div>
+                    </div>
+
+                    <!-- 組合せ -->
+                    <div class="result-section">
+                        <div class="result-section-title">
+                            <i class="bi bi-grid-3x3-gap-fill"></i> 組合せ（Combination）
+                        </div>
+                        <div class="result-value" id="combinationValue"></div>
+                        <div class="calculation-steps" id="combinationSteps"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById('calcForm');
+        const resultArea = document.getElementById('resultArea');
+        const errorDiv = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+            const nInput = document.getElementById('inputN');
+            const rInput = document.getElementById('inputR');
+
+            const n = parseInt(nInput.value, 10);
+            const r = parseInt(rInput.value, 10);
+
+            // 入力検証
+            if (isNaN(n) || isNaN(r)) {
+                showError('数値を入力してください。');
+                return;
+            }
+            if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0) {
+                showError('0以上の整数を入力してください。');
+                return;
+            }
+            if (r > n) {
+                showError('r は n 以下で入力してください。');
+                return;
+            }
+
+            // 計算
+            const nPr = permutation(n, r);
+            const nCr = combination(n, r);
+
+            // 表示
+            document.getElementById('permutationValue').textContent = `${n}P${r} = ${nPr}`;
+            document.getElementById('combinationValue').textContent = `${n}C${r} = ${nCr}`;
+
+            // 計算式
+            document.getElementById('permutationSteps').innerHTML = buildPermutationSteps(n, r, nPr);
+            document.getElementById('combinationSteps').innerHTML = buildCombinationSteps(n, r, nCr);
+
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+            resultArea.style.display = 'none';
+        }
+
+        // 階乗
+        function factorial(x) {
+            if (x === 0 || x === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= x; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        function permutation(n, r) {
+            return factorial(n) / factorial(n - r);
+        }
+
+        function combination(n, r) {
+            return factorial(n) / (factorial(r) * factorial(n - r));
+        }
+
+        function buildPermutationSteps(n, r, result) {
+            let steps = `${n}P${r} = `;
+            steps += `${n}! / (${n} - ${r})! = `;
+            steps += `${n}! / ${n-r}! = `;
+            if (n <= 10 && r <= 10) {
+                steps += `${factorial(n)} / ${factorial(n-r)} = `;
+            }
+            steps += `${result}`;
+            return steps;
+        }
+
+        function buildCombinationSteps(n, r, result) {
+            let steps = `${n}C${r} = `;
+            steps += `${n}! / (${r}! × (${n} - ${r})!) = `;
+            steps += `${n}! / (${r}! × ${n-r}!) = `;
+            if (n <= 10 && r <= 10) {
+                steps += `${factorial(n)} / (${factorial(r)} × ${factorial(n-r)}) = `;
+            }
+            steps += `${result}`;
+            return steps;
+        }
+    </script>
+</body>
+</html>

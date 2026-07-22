@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ニュース一覧 | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        .admin-login-link { color: rgba(255,255,255,0.8) !important; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 4px 14px !important; margin-left: 12px; transition: 0.2s; }
+        .admin-login-link:hover { background-color: rgba(255,255,255,0.15); color: #fff !important; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-title { font-size: 2.2rem; font-weight: 700; letter-spacing: 1px; }
+
+        /* 新闻卡片 */
+        .news-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background: white;
+            display: flex;
+            flex-direction: row;
+        }
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+        .news-card-left {
+            background: linear-gradient(180deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            min-width: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 14px;
+            text-align: center;
+        }
+        .news-card-left .news-day {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .news-card-left .news-month {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .news-card-left .news-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            opacity: 0.7;
+        }
+        .news-card-right {
+            padding: 24px;
+            flex: 1;
+        }
+        .news-card-right .news-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .news-card-right .news-meta {
+            font-size: 0.85rem;
+            color: var(--school-orange);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .news-card-right .news-summary {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .news-card-right .read-more {
+            color: var(--school-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .news-card-right .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* 统计条 */
+        .stats-bar {
+            background-color: var(--gray-bg);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--school-blue);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .empty-state .empty-icon {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .empty-state .empty-text {
+            font-size: 1.2rem;
+            color: #888;
+        }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 60px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.8rem; }
+            .news-card { flex-direction: column; }
+            .news-card-left {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 12px;
+                padding: 14px 20px;
+                min-width: auto;
+            }
+            .news-card-left .news-day { font-size: 1.4rem; }
+            .news-card-left .news-icon { font-size: 1.3rem; margin-bottom: 0; }
+            .news-card-right { padding: 18px; }
+            .news-card-right .news-title { font-size: 1.05rem; }
+        }
+        @media (max-width: 576px) {
+            .page-header { padding: 35px 0; }
+            .page-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">お問い合わせ</a></li>
+                </ul>
+                <a class="nav-link admin-login-link" href="admin/login.html">管理者ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页头 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">ニュース</h1>
+            <p class="mb-0 mt-2 opacity-75">生徒会からの最新情報をお届けします</p>
+        </div>
+    </section>
+
+    <!-- 新闻列表容器 -->
+    <section class="container mb-5">
+        <!-- 统计条 -->
+        <div class="stats-bar d-none" id="stats-bar">
+            <i class="bi bi-newspaper"></i>
+            <span>全 <span id="news-count">0</span> 件のニュース</span>
+        </div>
+
+        <!-- 新闻列表 -->
+        <div id="news-list-container">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 text-muted">読み込み中…</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { db } from "./firebase/config.js";
+        import { collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+        async function loadAllNews() {
+            const container = document.getElementById("news-list-container");
+            const statsBar = document.getElementById("stats-bar");
+            const newsCount = document.getElementById("news-count");
+
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2 text-muted">読み込み中…</p>
+                </div>
+            `;
+
+            const q = query(collection(db, "news"), orderBy("date", "desc"));
+            try {
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="bi bi-newspaper"></i></div>
+                            <p class="empty-text">現在ニュースはありません。</p>
+                            <p class="text-muted">新しいニュースが投稿されるまでお待ちください。</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // 显示统计条
+                statsBar.classList.remove("d-none");
+                newsCount.textContent = snapshot.size;
+
+                let html = "";
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const date = data.date?.toDate ? data.date.toDate() : null;
+                    const day = date ? String(date.getDate()).padStart(2, '0') : "--";
+                    const month = date ? `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}` : "----.--";
+                    const fullDate = date ? date.toISOString().slice(0,10).replace(/-/g, '.') : "";
+                    const bodyPreview = data.body ? data.body.slice(0, 120) + (data.body.length > 120 ? "…" : "") : "";
+                    const author = data.author || "生徒会";
+
+                    // 根据标题选图标
+                    let icon = "bi-megaphone-fill";
+                    if (data.title?.includes("選挙") || data.title?.includes("投票")) icon = "bi-pencil-square";
+                    else if (data.title?.includes("ボランティア") || data.title?.includes("清掃")) icon = "bi-tree-fill";
+                    else if (data.title?.includes("体育") || data.title?.includes("試合")) icon = "bi-trophy-fill";
+                    else if (data.title?.includes("文化") || data.title?.includes("祭")) icon = "bi-palette-fill";
+                    else if (data.title?.includes("試験") || data.title?.includes("図書")) icon = "bi-book-fill";
+
+                    html += `
+                        <div class="news-card">
+                            <div class="news-card-left">
+                                <div class="news-icon"><i class="bi ${escapeHtml(icon)}"></i></div>
+                                <div class="news-day">${escapeHtml(day)}</div>
+                                <div class="news-month">${escapeHtml(month)}</div>
+                            </div>
+                            <div class="news-card-right">
+                                <div class="news-title">${escapeHtml(data.title || "（タイトルなし）")}</div>
+                                <div class="news-meta">
+                                    <i class="bi bi-calendar3"></i> ${escapeHtml(fullDate)}　
+                                    <i class="bi bi-person"></i> ${escapeHtml(author)}
+                                </div>
+                                <div class="news-summary">${escapeHtml(bodyPreview)}</div>
+                                <a href="#" class="read-more">続きを読む <i class="bi bi-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="bi bi-exclamation-triangle-fill" style="color:var(--school-orange);"></i></div>
+                        <p class="empty-text text-danger">ニュースの読み込みに失敗しました。</p>
+                        <p class="text-muted">時間をおいて再度お試しください。</p>
+                    </div>
+                `;
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+
+        loadAllNews();
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理者ログイン | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+
+        .login-container {
+            max-width: 400px;
+            margin: 60px auto;
+        }
+        .login-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            background: white;
+            padding: 30px;
+        }
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--school-blue);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--school-blue);
+        }
+        .btn-login {
+            background-color: var(--school-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 30px;
+            transition: 0.2s;
+            width: 100%;
+            font-size: 1.05rem;
+        }
+        .btn-login:hover {
+            background-color: #122952;
+            color: white;
+        }
+        .error-message {
+            color: #dc3545;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .login-container { margin-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">お問い合わせ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container login-container">
+        <div class="login-card">
+            <div class="login-title">
+                <i class="bi bi-lock-fill"></i> 管理者ログイン
+            </div>
+            <form id="loginForm" novalidate>
+                <div class="mb-3">
+                    <label for="emailInput" class="form-label">メールアドレス</label>
+                    <input type="email" class="form-control" id="emailInput" placeholder="admin@seitokai.jp" required>
+                </div>
+                <div class="mb-3">
+                    <label for="passwordInput" class="form-label">パスワード</label>
+                    <input type="password" class="form-control" id="passwordInput" placeholder="パスワードを入力" required>
+                </div>
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                <button type="submit" class="btn btn-login mt-3">
+                    <i class="bi bi-box-arrow-in-right"></i> ログイン
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { auth } from "../firebase/config.js";
+        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+        const form = document.getElementById('loginForm');
+        const errorDiv = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+
+            const email = document.getElementById('emailInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+
+            if (!email || !password) {
+                showError('メールアドレスとパスワードを入力してください。');
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                console.error(err);
+                if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+                    showError('メールアドレスまたはパスワードが正しくありません。');
+                } else if (err.code === 'auth/invalid-email') {
+                    showError('メールアドレスの形式が正しくありません。');
+                } else {
+                    showError('ログイン処理中にエラーが発生しました。');
+                }
+            }
+        });
+
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

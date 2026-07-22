@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>活動紹介 | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        .admin-login-link { color: rgba(255,255,255,0.8) !important; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 4px 14px !important; margin-left: 12px; transition: 0.2s; }
+        .admin-login-link:hover { background-color: rgba(255,255,255,0.15); color: #fff !important; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-title { font-size: 2.2rem; font-weight: 700; letter-spacing: 1px; }
+
+        /* 卡片基本样式 */
+        .activity-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            height: 100%;
+            background: white;
+            border-top: 4px solid var(--school-orange); /* 默认颜色，会被内联覆盖 */
+        }
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+        .activity-card-body {
+            padding: 30px 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+        .activity-icon {
+            font-size: 2.5rem;
+            color: var(--school-orange);
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        .activity-card:hover .activity-icon {
+            transform: scale(1.1);
+        }
+        .activity-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 12px;
+        }
+        .activity-desc {
+            color: #555;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.8rem; }
+            .activity-card-body { padding: 25px 20px; }
+            .activity-icon { font-size: 2rem; }
+            .activity-name { font-size: 1.15rem; }
+        }
+        @media (max-width: 576px) {
+            .page-header { padding: 35px 0; }
+            .page-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">お問い合わせ</a></li>
+                </ul>
+                <a class="nav-link admin-login-link" href="admin/login.html">管理者ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">活動紹介</h1>
+            <p class="mb-0 mt-2 opacity-75">生徒会が行っているさまざまな取り組み</p>
+        </div>
+    </section>
+
+    <section class="container mb-5">
+        <div id="activities-container">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 text-muted">読み込み中…</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { db } from "./firebase/config.js";
+        import { collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+        async function loadActivities() {
+            const container = document.getElementById("activities-container");
+            container.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 text-muted">読み込み中…</p></div>`;
+
+            let activities = [];
+            try {
+                const q = query(collection(db, "activities"), orderBy("order"));
+                const snapshot = await getDocs(q);
+                if (!snapshot.empty) {
+                    snapshot.forEach(doc => {
+                        activities.push({ id: doc.id, ...doc.data() });
+                    });
+                }
+            } catch (e) {
+                console.warn("Firestore読み込み失敗、サンプルを使用します", e);
+            }
+
+            // サンプルデータ（アイコン・色を付与）
+            if (activities.length === 0) {
+                activities = [
+                    { name: "体育祭", desc: "全校生徒が5チームに分かれて競い合う、年に一度の大イベント。体育祭実行委員会が中心となって運営します。", icon: "bi-trophy-fill", color: "#c0392b" },
+                    { name: "文化祭（飛翔祭）", desc: "クラスや部活の展示・発表、模擬店などで校内がにぎわいます。来場者をおもてなしする一大行事です。", icon: "bi-easel-fill", color: "#e67e22" },
+                    { name: "新入生歓迎会", desc: "新入生に向けて、学校生活や部活動の紹介を行います。交流ゲームなどで緊張をほぐします。", icon: "bi-people-fill", color: "#27ae60" },
+                    { name: "学校説明会・見学会", desc: "一年間５回、中学生や保護者の方に学校の様子をお伝えします。", icon: "bi-megaphone-fill", color: "#2980b9" },
+                    { name: "卒業式", desc: "卒業を祝います。", icon: "bi-mortarboard-fill", color: "#8e44ad" },
+                    { name: "意見箱プロジェクト", desc: "生徒の声を集め、学校生活の改善につなげる取り組み。定期的に内容を集約し、先生に提案します。", icon: "bi-chat-square-text-fill", color: "#16a085" }
+                ];
+            }
+
+            let html = `<div class="row row-cols-1 row-cols-md-3 g-4">`;
+            activities.forEach(act => {
+                const icon = act.icon || "bi-star-fill";
+                const color = act.color || "var(--school-orange)"; // Firestore 未設定ならテーマ色
+                html += `
+                    <div class="col">
+                        <div class="activity-card" style="border-top-color: ${escapeHtml(color)};">
+                            <div class="activity-card-body">
+                                <div class="activity-icon"><i class="bi ${escapeHtml(icon)}"></i></div>
+                                <div class="activity-name">${escapeHtml(act.name)}</div>
+                                <p class="activity-desc">${escapeHtml(act.desc)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+
+        loadActivities();
+    </script>
+</body>
+</html>

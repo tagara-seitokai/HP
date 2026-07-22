@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>二次方程式計算機 | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        .admin-login-link { color: rgba(255,255,255,0.8) !important; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 4px 14px !important; margin-left: 12px; transition: 0.2s; }
+        .admin-login-link:hover { background-color: rgba(255,255,255,0.15); color: #fff !important; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-title { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+
+        .tool-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--school-blue);
+        }
+        .btn-calculate {
+            background-color: var(--school-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 30px;
+            transition: 0.2s;
+            font-size: 1.05rem;
+        }
+        .btn-calculate:hover {
+            background-color: #122952;
+            color: white;
+        }
+
+        .result-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--school-blue);
+        }
+        .result-section-title {
+            font-weight: 700;
+            color: var(--school-blue);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .result-section-title i {
+            color: var(--school-orange);
+            font-size: 1.2rem;
+        }
+        .result-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #222;
+            line-height: 1.8;
+        }
+        .math-expression {
+            font-family: "Times New Roman", "M PLUS 1p", serif;
+            font-size: 1.25rem;
+        }
+
+        .solution-badge {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+        .badge-real { background-color: #d4edda; color: #155724; }
+        .badge-double { background-color: #fff3cd; color: #856404; }
+        .badge-none { background-color: #f8d7da; color: #721c24; }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.6rem; }
+            .result-value { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">お問い合わせ</a></li>
+                </ul>
+                <a class="nav-link admin-login-link" href="../admin/login.html">管理者ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title"><i class="bi bi-calculator"></i> 二次方程式計算機</h1>
+            <p class="mb-0 mt-2 opacity-75">ax² + bx + c = 0 の解を求めます</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="tool-card">
+                    <h5 class="mb-4" style="color:var(--school-blue); font-weight:700;">係数を入力してください</h5>
+                    <form id="quadraticForm" novalidate>
+                        <div class="mb-3">
+                            <label for="inputA" class="form-label">a（x² の係数）</label>
+                            <input type="number" step="any" class="form-control" id="inputA" placeholder="例: 1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputB" class="form-label">b（x の係数）</label>
+                            <input type="number" step="any" class="form-control" id="inputB" placeholder="例: -3" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputC" class="form-label">c（定数項）</label>
+                            <input type="number" step="any" class="form-control" id="inputC" placeholder="例: 2" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-calculate btn-lg">
+                                <i class="bi bi-play-fill"></i> 計算する
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="resultArea" style="display: none;">
+                    <div class="result-section">
+                        <div class="result-section-title">
+                            <i class="bi bi-bar-chart-fill"></i> 判別式
+                        </div>
+                        <div class="result-value" id="discriminantDisplay"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <div class="result-section-title">
+                            <i class="bi bi-info-circle-fill"></i> 解の種類
+                        </div>
+                        <div class="result-value" id="solutionTypeDisplay"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <div class="result-section-title">
+                            <i class="bi bi-check-circle-fill"></i> 計算結果
+                        </div>
+                        <div class="result-value" id="solutionsDisplay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById('quadraticForm');
+        const resultArea = document.getElementById('resultArea');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const a = parseFloat(document.getElementById('inputA').value);
+            const b = parseFloat(document.getElementById('inputB').value);
+            const c = parseFloat(document.getElementById('inputC').value);
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                alert('有効な数値を入力してください。');
+                return;
+            }
+
+            if (a === 0) {
+                alert('二次方程式では a ≠ 0 である必要があります。');
+                return;
+            }
+
+            const discriminant = b * b - 4 * a * c;
+
+            // 1. 判別式
+            const dFrac = toFraction(discriminant);
+            document.getElementById('discriminantDisplay').innerHTML = 
+                `<span class="math-expression">D = ${dFrac || discriminant}</span>`;
+
+            // 2. 解の種類
+            let solutionTypeText = '';
+            let badgeClass = '';
+
+            if (discriminant > 0) {
+                solutionTypeText = '異なる2つの実数解';
+                badgeClass = 'badge-real';
+            } else if (discriminant === 0) {
+                solutionTypeText = '重解';
+                badgeClass = 'badge-double';
+            } else {
+                solutionTypeText = '実数解をもたない';
+                badgeClass = 'badge-none';
+            }
+
+            document.getElementById('solutionTypeDisplay').innerHTML = 
+                `<span class="solution-badge ${badgeClass}">${solutionTypeText}</span>`;
+
+            // 3. 計算結果
+            let solutionsHTML = '';
+
+            if (discriminant > 0) {
+                const sqrtSimplified = simplifySqrt(discriminant);
+                if (sqrtSimplified && sqrtSimplified.radicand !== 1) {
+                    // 不能完全开方 → 显示带根号的表达式
+                    let negB = -b;
+                    let denom = 2 * a;
+
+                    // 保证分母为正
+                    if (denom < 0) {
+                        denom = -denom;
+                        negB = -negB;
+                    }
+
+                    const negBStr = formatAlgebraic(negB);
+                    const denomStr = formatAlgebraic(denom);
+                    const sqrtPart = sqrtSimplified.coeff === 1 
+                        ? `√${sqrtSimplified.radicand}` 
+                        : `${sqrtSimplified.coeff}√${sqrtSimplified.radicand}`;
+
+                    let expr1 = `(${negBStr} + ${sqrtPart})`;
+                    let expr2 = `(${negBStr} - ${sqrtPart})`;
+                    if (denomStr !== '1') {
+                        expr1 += ` / ${denomStr}`;
+                        expr2 += ` / ${denomStr}`;
+                    }
+
+                    solutionsHTML = `
+                        <span class="math-expression">x₁ = ${expr1}</span><br>
+                        <span class="math-expression">x₂ = ${expr2}</span>
+                    `;
+                } else {
+                    // 完全开方 → 数值解
+                    const sqrtD = Math.sqrt(discriminant);
+                    const x1 = (-b + sqrtD) / (2 * a);
+                    const x2 = (-b - sqrtD) / (2 * a);
+                    solutionsHTML = `
+                        <span class="math-expression">x₁ = ${formatNumber(x1)}</span><br>
+                        <span class="math-expression">x₂ = ${formatNumber(x2)}</span>
+                    `;
+                }
+            } else if (discriminant === 0) {
+                const x = -b / (2 * a);
+                solutionsHTML = `<span class="math-expression">x = ${formatNumber(x)}</span>`;
+            } else {
+                solutionsHTML = `<span class="math-expression">実数解は存在しません。</span>`;
+            }
+
+            document.getElementById('solutionsDisplay').innerHTML = solutionsHTML;
+
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ====== 数学ツール関数 ======
+
+        // 根号を簡約：{ coeff, radicand } （例：√12 → { coeff: 2, radicand: 3 }）
+        function simplifySqrt(n) {
+            if (n < 0) return null;
+            if (n === 0) return { coeff: 0, radicand: 1 };
+
+            let coeff = 1;
+            let radicand = n;
+            for (let i = 2; i * i <= radicand; i++) {
+                while (radicand % (i * i) === 0) {
+                    coeff *= i;
+                    radicand /= (i * i);
+                }
+            }
+            return { coeff, radicand };
+        }
+
+        // 数値を代数表記に変換（整数はそのまま、分数は "a/b"、小数は分数化）
+        function formatAlgebraic(num) {
+            if (Number.isInteger(num)) return num.toString();
+            const frac = toFraction(num);
+            if (frac && frac.includes('/')) {
+                if (num < 0) return `(${frac})`;
+                return frac;
+            }
+            return parseFloat(num.toFixed(10)).toString();
+        }
+
+        // 数値を見やすい形式に（分数優先）
+        function formatNumber(num) {
+            const fraction = toFraction(num);
+            if (fraction) return fraction;
+            if (Number.isInteger(num)) return num.toString();
+            return parseFloat(num.toFixed(10)).toString();
+        }
+
+        // 小数 → 分数（分母10000以下、誤差1e-6以内）
+        function toFraction(value) {
+            if (!isFinite(value)) return null;
+            const tolerance = 1.0E-9;
+            let numerator = 1;
+            let denominator = 1;
+            let bestError = Math.abs(value - numerator / denominator);
+
+            for (let d = 1; d <= 10000; d++) {
+                let n = Math.round(value * d);
+                let error = Math.abs(value - n / d);
+                if (error < bestError) {
+                    bestError = error;
+                    numerator = n;
+                    denominator = d;
+                    if (error < tolerance) break;
+                }
+            }
+
+            if (bestError > 1.0E-6) return null;
+
+            const g = gcd(Math.abs(numerator), Math.abs(denominator));
+            numerator /= g;
+            denominator /= g;
+
+            const sign = value < 0 ? -1 : 1;
+            numerator = Math.abs(numerator) * sign;
+
+            if (denominator === 1) return `${numerator}`;
+            return `${numerator}/${denominator}`;
+        }
+
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+    </script>
+</body>
+</html>

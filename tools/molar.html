@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>モル計算ツール | 田柄高校生徒会</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --school-blue: #1a3670;
+            --school-orange: #f08030;
+            --gray-bg: #f8f9fa;
+        }
+        body {
+            font-family: "M PLUS 1p", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            padding-top: 70px;
+            background-color: #fff;
+            color: #333;
+        }
+        .navbar-school { background-color: var(--school-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .navbar-school .navbar-brand { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.5px; color: #fff !important; }
+        .navbar-school .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; margin: 0 4px; transition: 0.2s; }
+        .navbar-school .nav-link:hover { color: #fff !important; background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        .admin-login-link { color: rgba(255,255,255,0.8) !important; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; padding: 4px 14px !important; margin-left: 12px; transition: 0.2s; }
+        .admin-login-link:hover { background-color: rgba(255,255,255,0.15); color: #fff !important; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--school-blue) 0%, #0f2448 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-title { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+
+        .tool-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--school-blue);
+        }
+        .btn-calculate {
+            background-color: var(--school-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 30px;
+            transition: 0.2s;
+            font-size: 1.05rem;
+        }
+        .btn-calculate:hover {
+            background-color: #122952;
+            color: white;
+        }
+        .btn-choice {
+            background-color: white;
+            border: 2px solid var(--school-blue);
+            color: var(--school-blue);
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: 0.2s;
+            font-size: 1rem;
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .btn-choice:hover {
+            background-color: var(--school-blue);
+            color: white;
+        }
+        .btn-choice.active-choice {
+            background-color: var(--school-blue);
+            color: white;
+        }
+        .btn-back {
+            background-color: transparent;
+            border: 1px solid #ccc;
+            color: #666;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .btn-back:hover {
+            background-color: #f0f0f0;
+        }
+
+        .result-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--school-blue);
+        }
+        .result-section-title {
+            font-weight: 700;
+            color: var(--school-blue);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .result-section-title i { color: var(--school-orange); font-size: 1.2rem; }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1.05rem;
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-label-text { color: #555; }
+        .result-value-text { font-weight: 700; color: #222; }
+        .highlighted-value {
+            background-color: #fff3cd;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #856404;
+        }
+        .calculation-steps {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #ddd;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        .error-message {
+            color: #dc3545;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .footer-school { background-color: #111; color: #aaa; padding: 30px 0 25px; font-size: 0.9rem; text-align: center; margin-top: 70px; }
+        .footer-school .footer-brand { color: white; font-weight: 700; font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.6rem; }
+            .btn-choice { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-school">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">田柄高校生徒会</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="ナビゲーション切替" 
+                    style="border-color: rgba(255,255,255,0.5);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../news.html">ニュース</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">生徒会について</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../activities.html">活動紹介</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../tools.html">ツール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">お問い合わせ</a></li>
+                </ul>
+                <a class="nav-link admin-login-link" href="../admin/login.html">管理者ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title"><i class="bi bi-droplet-fill"></i> モル計算ツール</h1>
+            <p class="mb-0 mt-2 opacity-75">質量・物質量・モル質量を簡単に計算できます。</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <!-- 步骤1：选择计算目标 -->
+                <div id="stepChoice" class="tool-card">
+                    <h5 class="mb-4" style="color:var(--school-blue); font-weight:700;">計算したいものを選んでください</h5>
+                    <button class="btn-choice" data-target="mass">
+                        <i class="bi bi-box-arrow-in-down me-2"></i> 質量 (g) を計算
+                    </button>
+                    <button class="btn-choice" data-target="mol">
+                        <i class="bi bi-box-arrow-in-down me-2"></i> 物質量 (mol) を計算
+                    </button>
+                    <button class="btn-choice" data-target="molarMass">
+                        <i class="bi bi-box-arrow-in-down me-2"></i> モル質量 (g/mol) を計算
+                    </button>
+                </div>
+
+                <!-- 步骤2：输入两个已知值（已移除多余的标题） -->
+                <div id="stepInput" class="tool-card" style="display: none;">
+                    <button class="btn-back" id="btnBack"><i class="bi bi-arrow-left"></i> 戻る</button>
+                    <form id="calcForm" novalidate>
+                        <div id="inputField1" class="mb-3"></div>
+                        <div id="inputField2" class="mb-3"></div>
+                        <div id="errorMessage" class="error-message mb-3" style="display: none;"></div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-calculate btn-lg">
+                                <i class="bi bi-play-fill"></i> 計算する
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 结果区域 -->
+                <div id="resultArea" style="display: none;">
+                    <div class="result-section">
+                        <div class="result-section-title">
+                            <i class="bi bi-check-circle-fill"></i> 計算結果
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label-text">質量</span>
+                            <span class="result-value-text" id="displayMass">--</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label-text">物質量</span>
+                            <span class="result-value-text" id="displayMol">--</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label-text">モル質量</span>
+                            <span class="result-value-text" id="displayMolarMass">--</span>
+                        </div>
+                        <div class="calculation-steps" id="calculationSteps"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-school">
+        <div class="container">
+            <span class="footer-brand">田柄高校生徒会</span><br>
+            <small>© 2026 田柄高校生徒会. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const stepChoice = document.getElementById('stepChoice');
+        const stepInput = document.getElementById('stepInput');
+        const resultArea = document.getElementById('resultArea');
+        const errorDiv = document.getElementById('errorMessage');
+        const inputField1 = document.getElementById('inputField1');
+        const inputField2 = document.getElementById('inputField2');
+        const btnBack = document.getElementById('btnBack');
+        let currentTarget = ''; // 'mass', 'mol', 'molarMass'
+
+        // 选择按钮事件
+        document.querySelectorAll('.btn-choice').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentTarget = this.getAttribute('data-target');
+                setupInputFields(currentTarget);
+                stepChoice.style.display = 'none';
+                stepInput.style.display = 'block';
+                resultArea.style.display = 'none';
+                errorDiv.style.display = 'none';
+            });
+        });
+
+        // 返回按钮
+        btnBack.addEventListener('click', function() {
+            stepInput.style.display = 'none';
+            stepChoice.style.display = 'block';
+            resultArea.style.display = 'none';
+            errorDiv.style.display = 'none';
+            document.getElementById('calcForm').reset();
+        });
+
+        // 动态生成输入框
+        function setupInputFields(target) {
+            inputField1.innerHTML = '';
+            inputField2.innerHTML = '';
+            if (target === 'mass') {
+                inputField1.innerHTML = `<label class="form-label">物質量 (mol)</label><input type="number" step="any" class="form-control" id="inputMol" placeholder="例: 2" required>`;
+                inputField2.innerHTML = `<label class="form-label">モル質量 (g/mol)</label><input type="number" step="any" class="form-control" id="inputMolarMass" placeholder="例: 18" required>`;
+            } else if (target === 'mol') {
+                inputField1.innerHTML = `<label class="form-label">質量 (g)</label><input type="number" step="any" class="form-control" id="inputMass" placeholder="例: 36" required>`;
+                inputField2.innerHTML = `<label class="form-label">モル質量 (g/mol)</label><input type="number" step="any" class="form-control" id="inputMolarMass" placeholder="例: 18" required>`;
+            } else if (target === 'molarMass') {
+                inputField1.innerHTML = `<label class="form-label">質量 (g)</label><input type="number" step="any" class="form-control" id="inputMass" placeholder="例: 36" required>`;
+                inputField2.innerHTML = `<label class="form-label">物質量 (mol)</label><input type="number" step="any" class="form-control" id="inputMol" placeholder="例: 2" required>`;
+            }
+        }
+
+        // 计算表单提交
+        document.getElementById('calcForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+            resultArea.style.display = 'none';
+
+            let mass = null, mol = null, molarMass = null;
+
+            if (currentTarget === 'mass') {
+                mol = parseFloat(document.getElementById('inputMol')?.value);
+                molarMass = parseFloat(document.getElementById('inputMolarMass')?.value);
+                if (isNaN(mol) || isNaN(molarMass) || mol <= 0 || molarMass <= 0) {
+                    showError('有効な正の数値を入力してください。');
+                    return;
+                }
+                mass = mol * molarMass;
+            } else if (currentTarget === 'mol') {
+                mass = parseFloat(document.getElementById('inputMass')?.value);
+                molarMass = parseFloat(document.getElementById('inputMolarMass')?.value);
+                if (isNaN(mass) || isNaN(molarMass) || mass <= 0 || molarMass <= 0) {
+                    showError('有効な正の数値を入力してください。');
+                    return;
+                }
+                mol = mass / molarMass;
+            } else if (currentTarget === 'molarMass') {
+                mass = parseFloat(document.getElementById('inputMass')?.value);
+                mol = parseFloat(document.getElementById('inputMol')?.value);
+                if (isNaN(mass) || isNaN(mol) || mass <= 0 || mol <= 0) {
+                    showError('有効な正の数値を入力してください。');
+                    return;
+                }
+                molarMass = mass / mol;
+            }
+
+            displayResult(mass, mol, molarMass, currentTarget);
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+        }
+
+        function displayResult(mass, mol, molarMass, target) {
+            document.getElementById('displayMass').innerHTML = formatWithHighlight(mass, 'g', target === 'mass');
+            document.getElementById('displayMol').innerHTML = formatWithHighlight(mol, 'mol', target === 'mol');
+            document.getElementById('displayMolarMass').innerHTML = formatWithHighlight(molarMass, 'g/mol', target === 'molarMass');
+
+            let steps = '';
+            if (target === 'mass') {
+                steps = `m = n × M = ${formatNumber(mol)} × ${formatNumber(molarMass)} = ${formatNumber(mass)} g`;
+            } else if (target === 'mol') {
+                steps = `n = m ÷ M = ${formatNumber(mass)} ÷ ${formatNumber(molarMass)} = ${formatNumber(mol)} mol`;
+            } else if (target === 'molarMass') {
+                steps = `M = m ÷ n = ${formatNumber(mass)} ÷ ${formatNumber(mol)} = ${formatNumber(molarMass)} g/mol`;
+            }
+            document.getElementById('calculationSteps').innerHTML = `<strong>計算過程</strong><br>${steps}`;
+        }
+
+        function formatWithHighlight(value, unit, highlight) {
+            const formattedValue = formatNumber(value);
+            if (highlight) {
+                return `<span class="highlighted-value">${formattedValue} ${unit}</span>`;
+            } else {
+                return `${formattedValue} ${unit}`;
+            }
+        }
+
+        function formatNumber(num) {
+            if (Number.isInteger(num)) return num.toString();
+            return parseFloat(num.toFixed(10)).toString();
+        }
+
+        // 用户修改输入时隐藏错误
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => {
+                errorDiv.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
